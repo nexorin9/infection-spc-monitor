@@ -1,0 +1,28 @@
+[project]
+name = "infection-spc-monitor"
+version = "0.1.0"
+description = "院感SPC监控面板：用统计过程控制（SPC）X-bar/S控制图对院感监测指标进行科室级时间序列监控"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "matplotlib>=3.7.0",
+    "plotly>=5.14.0",
+    "pyyaml>=6.0",
+    "pytest>=7.3.0",
+]
+
+[project.scripts]
+infection-spc = "src.cli:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"

@@ -1,0 +1,37 @@
+# SPC 控制图默认配置
+# 用于院感指标（UTI/CLABSI/VAP）的统计过程控制监控
+
+# 移动窗口大小：每多少个数据点计算一个子组均值
+# 推荐范围：3-10，过小会增加误报，过大会降低灵敏度
+window_size: 5
+
+# 控制限系数：UCL/LCL = X̄ ± k * σ
+# 默认3.0表示3-sigma控制限，可调整为2.5提高灵敏度或3.5降低灵敏度
+control_limit_sigma: 3.0
+
+# 是否启用Western Electric规则检测
+# 启用后可检测更多异常模式，但可能增加误报
+enable_western_electric: true
+
+# Western Electric 规则参数
+# 规则1：连续N点落在中心线同一侧
+we_rule1_n: 9
+
+# 规则2：连续N点递增或递减
+we_rule2_n: 6
+
+# 规则3：连续N点交替升降
+we_rule3_n: 14
+
+# 规则4：连续M点中有K点落在2σ外
+we_rule4_m: 3
+we_rule4_k: 2
+
+# 规则5：连续M点中有K点落在1σ外
+we_rule5_m: 5
+we_rule5_k: 4
+
+# 是否使用S-chart替代X-bar chart
+# S-chart基于组内标准差，适用于子组大小 > 1的情况
+# 默认False使用X-bar chart（基于移动极差）
+use_s_chart: false
